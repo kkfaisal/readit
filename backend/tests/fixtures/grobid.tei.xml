@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title level="a" type="main">Attention Is a Test</title></titleStmt>
+      <sourceDesc>
+        <biblStruct>
+          <analytic>
+            <author><persName><forename type="first">Ada</forename><surname>Lovelace</surname></persName></author>
+            <author><persName><forename type="first">Alan</forename><surname>Turing</surname></persName></author>
+          </analytic>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <abstract><div><p coords="1,72.0,120.5,450.0,40.2">We propose a model built only on attention.</p></div></abstract>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div>
+        <head n="1">Introduction</head>
+        <p coords="1,72,200,450,80;1,72,280,450,20">Recurrent networks process words one by one.</p>
+        <p><s coords="2,72,90,450,30">Attention looks at all words at once.</s></p>
+      </div>
+      <div>
+        <head n="3.2">Scaled Dot-Product Attention</head>
+        <formula coords="4,100,300,300,30">Attention(Q,K,V) = softmax(QK^T / sqrt(d)) V</formula>
+        <p coords="4,72,340,450,60">We divide by the square root of d.</p>
+      </div>
+      <div><head>Empty section</head></div>
+      <figure coords="3,72,100,450,200">
+        <head>Figure 1</head>
+        <figDesc>Figure 1: The model architecture.</figDesc>
+      </figure>
+      <figure type="table" coords="5,72,100,450,200">
+        <head>Table 2</head>
+        <figDesc>BLEU scores on translation.</figDesc>
+      </figure>
+    </body>
+    <back><div type="references"><listBibl><biblStruct><analytic><title>Cited</title></analytic></biblStruct></listBibl></div></back>
+  </text>
+</TEI>

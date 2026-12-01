@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2611.00001v2</id>
+    <published>2026-11-29T10:00:00Z</published>
+    <title>Sparse Attention at Scale</title>
+    <summary>We scale sparse attention.</summary>
+    <author><name>Ada Lovelace</name><arxiv:affiliation>NVIDIA</arxiv:affiliation></author>
+    <category term="cs.LG"/><category term="cs.CL"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.00002v1</id>
+    <published>2026-11-28T10:00:00Z</published>
+    <title>Graph   Learning
+      Revisited</title>
+    <summary>Graphs again.</summary>
+    <author><name>Alan Turing</name></author>
+    <category term="cs.AI"/>
+  </entry>
+</feed>

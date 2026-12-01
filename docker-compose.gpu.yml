@@ -1,0 +1,17 @@
+# NVIDIA GPU for the bundled Ollama (Linux + NVIDIA Container Toolkit):
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml --profile ollama up -d
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+  api:
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+  worker:
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434

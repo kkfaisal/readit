@@ -1,0 +1,28 @@
+# Secrets and local config
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+*.db
+
+# Node
+node_modules/
+dist/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+.dev/
+.claude/
+
+# Company root certificates (network-specific)
+certs/*
+!certs/README.md

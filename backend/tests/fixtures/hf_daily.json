@@ -1,0 +1,4 @@
+[{"paper": {"id": "2611.00001", "title": "Sparse Attention at Scale", "summary": "We scale sparse attention.", "upvotes": 42,
+  "publishedAt": "2026-11-29T00:00:00.000Z", "authors": [{"name": "Ada Lovelace"}], "organization": {"name": "nvidia", "fullname": "NVIDIA"}}},
+ {"paper": {"id": "not-an-arxiv-id", "title": "Skip me"}},
+ {"paper": {"id": "2611.00003", "title": "Trending Thing", "summary": "Popular.", "upvotes": "7", "publishedAt": "2026-11-30T00:00:00.000Z", "authors": []}}]

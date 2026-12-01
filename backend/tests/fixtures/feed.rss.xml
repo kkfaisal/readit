@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<rss version="2.0"><channel><title>Research blog</title>
+ <item><title>Our new model</title><link>https://research.example.com/blog/new-model</link>
+  <description>&lt;p&gt;Read the &lt;a href="https://arxiv.org/abs/2611.00004"&gt;paper&lt;/a&gt;.&lt;/p&gt;</description>
+  <pubDate>Sat, 29 Nov 2026 12:00:00 GMT</pubDate></item>
+ <item><title>Team news</title><link>https://research.example.com/blog/team</link>
+  <description>We hired people.</description><pubDate>Fri, 28 Nov 2026 12:00:00 GMT</pubDate></item>
+ <item><title>Very old post</title><link>https://research.example.com/blog/old</link>
+  <description>Old.</description><pubDate>Mon, 01 Jan 2024 12:00:00 GMT</pubDate></item>
+</channel></rss>

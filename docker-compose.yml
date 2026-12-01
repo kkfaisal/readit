@@ -1,0 +1,100 @@
+# readIT: local stack. Quick start:
+#   cp .env.example .env
+#   docker compose up -d --build                     # Mac (run Ollama natively) or cloud-only
+#   docker compose --profile ollama up -d --build    # Linux/Windows with bundled Ollama
+# Then open http://localhost:8080
+name: readit
+
+x-backend: &backend
+  build: ./backend
+  image: readit-backend:dev
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    DATABASE_URL: postgresql+asyncpg://readit:${POSTGRES_PASSWORD:-change-me}@postgres:5432/readit
+    REDIS_URL: redis://redis:6379/0
+    OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    GROBID_URL: ${GROBID_URL:-http://grobid:8070}
+    GROBID_ENABLED: ${GROBID_ENABLED:-false}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  volumes:
+    - appdata:/data
+    - ./certs:/certs:ro   # extra root certificates for company networks (see certs/README.md)
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+  restart: unless-stopped
+
+services:
+  web:
+    build: ./frontend
+    image: readit-web:dev
+    ports:
+      - "${READIT_BIND:-127.0.0.1}:${READIT_PORT:-8080}:80"
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+  api:
+    <<: *backend
+    command: ["readit", "serve"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  worker:
+    <<: *backend
+    command: ["readit", "worker"]
+
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_DB: readit
+      POSTGRES_USER: readit
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U readit -d readit"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # Optional: reads the structure of scientific PDFs better than the basic parser.
+  # Needs ~2 GB of free Docker memory. Turn on with GROBID_ENABLED=true in .env and
+  #   docker compose --profile grobid up -d
+  grobid:
+    image: grobid/grobid:0.9.1-crf
+    profiles: ["grobid"]
+    environment:
+      # Cap the Java heap so GROBID stays predictable next to other containers.
+      JAVA_OPTS: ${GROBID_JAVA_OPTS:--Xmx1g -XX:+UseSerialGC}
+    restart: unless-stopped
+
+  # Bundled local models. Optional: on macOS run Ollama natively for GPU speed.
+  ollama:
+    image: ollama/ollama:0.5.4
+    profiles: ["ollama"]
+    volumes:
+      - models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  appdata: {}
+  pgdata: {}
+  models: {}
